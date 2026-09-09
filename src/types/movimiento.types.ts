@@ -46,3 +46,18 @@ export type TotalCardsProps = {
     mes: number;
     anio: number;
 };
+
+export type ItemCompradoProps = {
+    id: number;
+    idMovimiento: number;
+    hijo: string;
+    titulo: string;
+    subtitulo: string;
+    categoria: string;
+    colorCategoria: string;
+    foto: string;
+    cantidad: number;
+    precio: number;
+    fecha: string;
+    hora: string;
+};
