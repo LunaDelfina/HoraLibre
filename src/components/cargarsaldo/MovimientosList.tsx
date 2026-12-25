@@ -19,7 +19,7 @@ export default function FiltrosMovimientos({ movimientos, mes, anio, filtro }: P
         const fechaMovimiento = new Date(movimiento.fecha)
         return fechaMovimiento.getMonth() === mes && fechaMovimiento.getFullYear() === anio
     })
-    const filtrosTipoIngreso = ["Recarga", "Devolucion"];
+    const filtrosTipoIngreso = ["Recarga", "Devolución", "Devolucion"];
     const filtrosTipoEgreso = ["Compra", "Pedido"];
 
     const filteredMovimientos =
