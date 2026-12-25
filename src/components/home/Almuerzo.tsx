@@ -15,7 +15,6 @@ export default function Almuerzo() {
     const [seleccionados, setSeleccionados] = useState<number[]>([])
 
     function toggleSeleccion(id: number) {
-        alert("QUE TOCAS LA CONCHA DE TU MADRE");
         setSeleccionados(prev =>
             prev.includes(id) ? prev.filter(x => x != id) : [...prev, id]
         );
