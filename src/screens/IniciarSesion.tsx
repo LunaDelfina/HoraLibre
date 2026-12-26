@@ -1,5 +1,8 @@
+import { Link } from "react-router-dom"
 import FondoMascota from "../components/home/FondoMascota"
 import Formulario from "../components/iniciarsesion/Formulario"
+
+
 function IniciarSesion() {
     return (
         <section className="flex min-h-dvh flex-col bg-naranja">
@@ -11,9 +14,9 @@ function IniciarSesion() {
                 <p>¿No tenés cuenta? ¡No hay problema!</p>
                 <p>
                     Vamos a{" "}
-                    <a href="" className="font-bold underline decoration-teal decoration-2 underline-offset-2">
+                    <Link to="/registro" className="font-bold underline decoration-teal decoration-2 underline-offset-2">
                         registrarte
-                    </a>
+                    </Link>
                 </p>
             </div>
         </section>

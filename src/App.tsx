@@ -1,5 +1,10 @@
-
-import { Routes, Route } from 'react-router-dom';
+import {
+  createBrowserRouter,
+  createRoutesFromElements,
+  Navigate,
+  Route,
+  RouterProvider,
+} from 'react-router-dom';
 import Inicio from './screens/Inicio';
 import Catalogo from './screens/Catálogo';
 import Actividad from './screens/Actividad';
@@ -9,22 +14,41 @@ import LayoutConTabBar from './components/common/LayoutConTabBar';
 import { HijosProvider } from './context/HijosContext';
 import { MovimientosProvider } from './context/MovimientosContext';
 import IniciarSesion from './screens/IniciarSesion';
+import Registrar from './screens/Registrar';
+
+import PasoCuenta from './components/registrar/PasoCuenta'
+import PasoEscuela from './components/registrar/PasoEscuela'
+import PasoDatos from './components/registrar/PasoDatos'
+
+// Se crea una sola vez, fuera del componente, para no reiniciar la navegación en cada render.
+const router = createBrowserRouter(
+  createRoutesFromElements(
+    <>
+      <Route path="/" element={<IniciarSesion />} />
+      <Route path="/registro" element={<Registrar />}>
+          <Route index element={<Navigate to="escuela" replace />} />
+          <Route path="escuela" element={<PasoEscuela />} />
+          <Route path="cuenta" element={<PasoCuenta />} />
+          <Route path="datos" element={<PasoDatos />} />
+        </Route>
+      <Route element={<LayoutConTabBar />}>
+        <Route path="/inicio" element={<Inicio />} /> 
+        <Route path="/catalogo" element={<Catalogo />} />
+        <Route path="/cargarsaldo" element={<CargarSaldo />} />
+        <Route path="/actividad" element={<Actividad />} />
+        <Route path="/mas" element={<Mas />} />
+      </Route>
+      <Route path="*" element={<Navigate to="/inicio" replace />} />
+    </>
+  )
+);
 
 export default function App() {
   return (
     <HijosProvider>
       <MovimientosProvider>
         <div className="min-h-dvh max-w-[430px] mx-auto text-carbon" translate="no">
-          <Routes>
-            <Route path="/" element={<IniciarSesion />} />
-            <Route element={<LayoutConTabBar />}>
-              <Route path="/inicio" element={<Inicio />} />
-              <Route path="/catalogo" element={<Catalogo />} />
-              <Route path="/cargarsaldo" element={<CargarSaldo />} />
-              <Route path="/actividad" element={<Actividad />} />
-              <Route path="/mas" element={<Mas />} />
-            </Route>
-          </Routes>
+          <RouterProvider router={router} />
         </div>
       </MovimientosProvider>
     </HijosProvider>
