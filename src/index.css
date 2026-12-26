@@ -13,3 +13,25 @@ body { @apply bg-crema font-sans text-neutral-800; }
 .scrollbar-hide::-webkit-scrollbar {
   display: none;
 }
+
+/* La cara sube 4px y la curva la acompaña (101 * 0.96 ≈ 97) */
+@keyframes login-respirar { to { transform: translateY(-4px); } }
+@keyframes login-cielo    { to { transform: scaleY(0.96); } }
+@keyframes login-hoja     { from { transform: rotate(-5deg); } to { transform: rotate(6deg); } }
+@keyframes login-parpadeo { 0%, 94%, 100% { transform: scaleY(1); } 97% { transform: scaleY(0.05); } }
+@keyframes login-mirada {
+  0%, 25%, 100% { transform: translate(0, 0); }
+  32%, 48%      { transform: translate(-14px, -8px); }
+  56%, 72%      { transform: translate(14px, -12px); }
+  80%           { transform: translate(0, 0); }
+}
+
+.login-cara   { animation: login-respirar 2.5s ease-in-out infinite alternate; }
+.login-cielo  { animation: login-cielo 2.5s ease-in-out infinite alternate; transform-origin: 0 0; }
+.login-hoja   { animation: login-hoja 2s ease-in-out infinite alternate; transform-origin: 187px 74px; }
+.login-ojo    { animation: login-parpadeo 5s ease-in-out infinite; }
+.login-pupila { animation: login-mirada 8s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .login-cara, .login-cielo, .login-hoja, .login-ojo, .login-pupila { animation: none; }
+}
