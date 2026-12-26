@@ -19,7 +19,7 @@ function getNombreMes(mes: number) {
 
 function getTotalIngresos(movimientos: MovimientoProps[]) {
     return movimientos.reduce((total: number, movimiento: MovimientoProps) => {
-        return total + (movimiento.tipo === "Recarga" ? movimiento.monto : 0);
+        return total + (movimiento.tipo === "Recarga" && movimiento.estado === "Aprobada" ? movimiento.monto : 0);
     }, 0);
 }
 

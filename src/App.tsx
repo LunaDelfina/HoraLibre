@@ -5,24 +5,26 @@ import Catalogo from './screens/Catálogo';
 import Actividad from './screens/Actividad';
 import CargarSaldo from './screens/CargarSaldo';
 import Mas from './screens/Mas';
-import TabBar from './components/common/TabBar';
+import LayoutConTabBar from './components/common/LayoutConTabBar';
 import { HijosProvider } from './context/HijosContext';
 import { MovimientosProvider } from './context/MovimientosContext';
-
+import IniciarSesion from './screens/IniciarSesion';
 
 export default function App() {
   return (
     <HijosProvider>
       <MovimientosProvider>
-        <div className="min-h-screen max-w-[430px] mx-auto pb-[calc(8rem+env(safe-area-inset-bottom))] text-carbon" translate="no">
+        <div className="min-h-dvh max-w-[430px] mx-auto text-carbon" translate="no">
           <Routes>
-            <Route path="/" element={<Inicio />} />
-            <Route path="/catalogo" element={<Catalogo />} />
-            <Route path="/cargarsaldo" element={<CargarSaldo />} />
-            <Route path="/actividad" element={<Actividad />} />
-            <Route path="/mas" element={<Mas />} />
+            <Route path="/" element={<IniciarSesion />} />
+            <Route element={<LayoutConTabBar />}>
+              <Route path="/inicio" element={<Inicio />} />
+              <Route path="/catalogo" element={<Catalogo />} />
+              <Route path="/cargarsaldo" element={<CargarSaldo />} />
+              <Route path="/actividad" element={<Actividad />} />
+              <Route path="/mas" element={<Mas />} />
+            </Route>
           </Routes>
-          <TabBar />
         </div>
       </MovimientosProvider>
     </HijosProvider>
