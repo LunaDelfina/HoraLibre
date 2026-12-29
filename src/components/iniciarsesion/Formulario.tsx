@@ -1,28 +1,7 @@
 
-import type { InputHTMLAttributes } from "react";
 import { useNavigate } from "react-router-dom";
 import Google from "../../assets/Logos/Google.svg"
-
-type CampoProps = InputHTMLAttributes<HTMLInputElement> & {
-    id: string;
-    label: string;
-};
-function Campo({id, label, ...inputProps}:CampoProps){
-    
-    return(
-        <fieldset className="min-w-0 rounded-md border-2 border-crema">
-            <legend className="ml-4 px-2 text-sm font-bold text-crema">
-                <label htmlFor={id}>{label}</label>
-            </legend>
-            <input 
-            id={id}
-            className="w-full bg-transparent px-6 pt-1 pb-3 outline-none text-crema" 
-            {...inputProps}/>
-
-        </fieldset>
-    )
-
-}
+import Campo from "../common/Campo"
 
 function BotonIngresar(){
     return(
@@ -50,7 +29,7 @@ function Formulario() {
             e.preventDefault();
             navigate("/inicio")
         }}>
-            <Campo id="usuario" label="Correo o número de teléfono"
+            <Campo color="blanco" id="usuario" label="Correo o número de teléfono"
 
             type="text"
             name="usuario"
@@ -58,7 +37,7 @@ function Formulario() {
             autoCapitalize="none"/>
 
             <div className="w-full flex flex-col gap-2 mb-4 ">
-            <Campo id="contrasena" label="Contraseña"
+            <Campo color="blanco" id="contrasena" label="Contraseña"
             type="password"
             name="contrasena"
             autoComplete="current-password"/>

@@ -2,7 +2,7 @@ import { Link } from "react-router-dom"
 
 export default function PieRegistro() {
     return (
-        <div className="mt-auto w-full pt-8">
+        <div className=" w-full ">
             {/* -mb-px evita que se vea una línea naranja entre la curva y el bloque */}
             <svg viewBox="0 0 402 75" className="-mb-px block h-auto w-full" aria-hidden="true">
                 <path className="fill-crema" d="M0 75Q201 -75 402 75Z" />
