@@ -12,6 +12,8 @@ export default function PasoCuenta() {
     const [apellido, setApellido] = useState("")
     const [correo, setCorreo] = useState("")
     const [contraseña, setContraseña] = useState("")
+    const completo = [nombre, apellido, correo, contraseña].every((valor) => valor.trim() !== "")
+
     return (
         <div className="flex flex-col gap-2">
             <Titulo texto="¡Perfectooo!" />
@@ -21,7 +23,8 @@ export default function PasoCuenta() {
                     label="Nombre"
                     color="naranja"
                     type="text"
-                    autoComplete="on"
+                    name="nombre"
+                    autoComplete="given-name"
                     value={nombre}
                     onChange={(e) => setNombre(e.target.value)} />
 
@@ -29,29 +32,29 @@ export default function PasoCuenta() {
                     label="Apellido"
                     color="naranja"
                     type="text"
-                    autoComplete="on"
+                    name="apellido"
+                    autoComplete="family-name"
                     value={apellido}
                     onChange={(e) => setApellido(e.target.value)} />
 
             </div>
             <Campo id="correo"
-                    label="Correo electronico"
+                    label="Correo electrónico"
                     color="naranja"
-                    type="text"
-                    autoComplete="on"
+                    type="email"
+                    name="correo"
+                    autoComplete="email"
                     value={correo}
                     onChange={(e) => setCorreo(e.target.value)} />
             <Campo id="contrasena"
                     label="Contraseña"
                     color="naranja"
-                    type="text"
-                    autoComplete="on"
+                    type="password"
+                    name="contrasena"
+                    autoComplete="new-password"
                     value={contraseña}
                     onChange={(e) => setContraseña(e.target.value)} />
-            <BotonNext 
-                         disabled={contraseña.trim()===""}
-                            onClick={()=>navigate("/registro/datos")}
-                         />
+            <BotonNext disabled={!completo} onClick={() => navigate("/registro/datos")} />
 
         </div>
     )
