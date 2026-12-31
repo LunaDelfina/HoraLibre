@@ -18,7 +18,7 @@ import Registrar from './screens/Registrar';
 
 import PasoCuenta from './components/registrar/PasoCuenta'
 import PasoEscuela from './components/registrar/PasoEscuela'
-import PasoDatos from './components/registrar/PasoDatos'
+import PasoCodigo from './components/registrar/PasoCodigo'
 
 // Se crea una sola vez, fuera del componente, para no reiniciar la navegación en cada render.
 const router = createBrowserRouter(
@@ -29,7 +29,7 @@ const router = createBrowserRouter(
           <Route index element={<Navigate to="escuela" replace />} />
           <Route path="escuela" element={<PasoEscuela />} />
           <Route path="cuenta" element={<PasoCuenta />} />
-          <Route path="datos" element={<PasoDatos />} />
+          <Route path="codigo" element={<PasoCodigo />} />
         </Route>
       <Route element={<LayoutConTabBar />}>
         <Route path="/inicio" element={<Inicio />} /> 

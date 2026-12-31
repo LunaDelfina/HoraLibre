@@ -16,12 +16,12 @@ export default function Campo({ id, label, color, ...inputProps }: CampoProps) {
 
     return (
         <fieldset className={`min-w-0 rounded-md border-2 ${borde}`}>
-            <legend className={`ml-4 px-2 text-sm font-bold ${colorLabel}`}>
+            <legend className={`ml-1.5 px-2 text-sm font-bold ${colorLabel}`}>
                 <label htmlFor={id}>{label}</label>
             </legend>
             <input
                 id={id}
-                className={`w-full bg-transparent px-6 pt-1 pb-3 outline-none ${texto}`}
+                className={`w-full bg-transparent px-3.5 pt-1 pb-3 outline-none ${texto}`}
                 {...inputProps}
             />
         </fieldset>
