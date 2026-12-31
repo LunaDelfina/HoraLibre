@@ -11,6 +11,7 @@ import Actividad from './screens/Actividad';
 import CargarSaldo from './screens/CargarSaldo';
 import Mas from './screens/Mas';
 import LayoutConTabBar from './components/common/LayoutConTabBar';
+import RutaProtegida from './components/common/RutaProtegida';
 import { HijosProvider } from './context/HijosContext';
 import { MovimientosProvider } from './context/MovimientosContext';
 import IniciarSesion from './screens/IniciarSesion';
@@ -31,12 +32,14 @@ const router = createBrowserRouter(
           <Route path="cuenta" element={<PasoCuenta />} />
           <Route path="codigo" element={<PasoCodigo />} />
         </Route>
-      <Route element={<LayoutConTabBar />}>
-        <Route path="/inicio" element={<Inicio />} /> 
-        <Route path="/catalogo" element={<Catalogo />} />
-        <Route path="/cargarsaldo" element={<CargarSaldo />} />
-        <Route path="/actividad" element={<Actividad />} />
-        <Route path="/mas" element={<Mas />} />
+      <Route element={<RutaProtegida />}>
+        <Route element={<LayoutConTabBar />}>
+          <Route path="/inicio" element={<Inicio />} /> 
+          <Route path="/catalogo" element={<Catalogo />} />
+          <Route path="/cargarsaldo" element={<CargarSaldo />} />
+          <Route path="/actividad" element={<Actividad />} />
+          <Route path="/mas" element={<Mas />} />
+        </Route>
       </Route>
       <Route path="*" element={<Navigate to="/inicio" replace />} />
     </>
